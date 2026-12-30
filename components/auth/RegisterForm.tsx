@@ -14,6 +14,8 @@ const inputClass =
   "w-full min-w-0 bg-transparent p-0 text-[13px] text-[#142b49] outline-none placeholder:text-[#65758b]";
 const errorClass =
   "mt-1.5 block rounded-md bg-[#fef3f2] px-2.5 py-2 text-xs leading-[1.4] text-[#b42318]";
+const roleClass =
+  "group flex min-h-[52px] flex-1 cursor-pointer items-center gap-3 rounded-[10px] border border-[#e4eaf2] px-4 text-[13px] text-[#142b49] focus-within:outline-2 focus-within:outline-[#246bfd] has-[:checked]:border-[#246bfd] has-[:checked]:bg-[#246bfd] has-[:checked]:font-semibold has-[:checked]:text-white";
 
 export function RegisterForm() {
   const {
@@ -37,23 +39,47 @@ export function RegisterForm() {
     >
       <fieldset className="flex min-w-0 gap-3 border-0 p-0">
         <legend className="sr-only">Choose an account type</legend>
-        <label className="group relative flex min-h-[46px] flex-1 cursor-pointer items-center justify-center rounded-[10px] border border-[#e4eaf2] px-[18px] py-2.5 text-[13px] font-semibold text-[#246bfd] focus-within:outline-2 focus-within:outline-[#142b49] focus-within:outline-offset-2 has-[:checked]:border-[#246bfd] has-[:checked]:bg-[#246bfd] has-[:checked]:text-white">
+        <label className={roleClass}>
           <input
-            className="absolute h-px w-px opacity-0"
+            className="sr-only"
             type="radio"
             value="customer"
             {...register("role")}
           />
-          <span>✓&nbsp; Customer</span>
+          <Image
+            className="group-has-[:checked]:brightness-0 group-has-[:checked]:invert"
+            src="/auth/login/user.svg"
+            alt=""
+            width={20}
+            height={20}
+          />
+          <span>Customer</span>
+          {role === "customer" && (
+            <span className="ml-auto text-base leading-none" aria-hidden="true">
+              ✓
+            </span>
+          )}
         </label>
-        <label className="group relative flex min-h-[46px] flex-1 cursor-pointer items-center justify-center rounded-[10px] border border-[#e4eaf2] px-[18px] py-2.5 text-[13px] font-semibold text-[#246bfd] focus-within:outline-2 focus-within:outline-[#142b49] focus-within:outline-offset-2 has-[:checked]:border-[#246bfd] has-[:checked]:bg-[#246bfd] has-[:checked]:text-white">
+        <label className={roleClass}>
           <input
-            className="absolute h-px w-px opacity-0"
+            className="sr-only"
             type="radio"
             value="technician"
             {...register("role")}
           />
+          <Image
+            className="group-has-[:checked]:brightness-0 group-has-[:checked]:invert"
+            src="/auth/login/wrench.svg"
+            alt=""
+            width={20}
+            height={20}
+          />
           <span>Technician</span>
+          {role === "technician" && (
+            <span className="ml-auto text-base leading-none" aria-hidden="true">
+              ✓
+            </span>
+          )}
         </label>
       </fieldset>
 
@@ -75,7 +101,7 @@ export function RegisterForm() {
             id="register-name"
             className={inputClass}
             type="text"
-            placeholder="Aashish Shrestha"
+            placeholder="Your name"
             autoComplete="name"
             required
             aria-invalid={Boolean(errors.name)}
@@ -103,7 +129,7 @@ export function RegisterForm() {
             id="register-email"
             className={inputClass}
             type="email"
-            placeholder="aashish.shrestha@gmail.com"
+            placeholder="Your email"
             autoComplete="email"
             inputMode="email"
             autoCapitalize="none"
@@ -134,7 +160,7 @@ export function RegisterForm() {
               id="register-phone"
               className={inputClass}
               type="tel"
-              placeholder="+977 9841 234 567"
+              placeholder="Your phone number"
               autoComplete="tel"
               required
               aria-invalid={Boolean(errors.phone)}
@@ -169,7 +195,7 @@ export function RegisterForm() {
               id="register-city"
               className={inputClass}
               type="text"
-              placeholder="Kathmandu"
+              placeholder="Your city"
               autoComplete="address-level2"
               required
               aria-invalid={Boolean(errors.city)}
@@ -198,7 +224,7 @@ export function RegisterForm() {
             id="register-password"
             className={inputClass}
             type="password"
-            placeholder="••••••••••••"
+            placeholder="Create a password"
             autoComplete="new-password"
             required
             aria-invalid={Boolean(errors.password)}
@@ -235,7 +261,7 @@ export function RegisterForm() {
             id="register-confirm-password"
             className={inputClass}
             type="password"
-            placeholder="••••••••••••"
+            placeholder="Confirm your password"
             autoComplete="new-password"
             required
             aria-invalid={Boolean(errors.confirmPassword)}
